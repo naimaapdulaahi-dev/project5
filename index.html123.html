@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linking CSS to HTML - Methods</title>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Internal CSS -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        .method {
+            background: #ecf0f1;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .method h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        
+        .code {
+            background: #2c3e50;
+            color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        .notes {
+            background: #fff8e1;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .notes h3 {
+            margin-top: 0;
+            color: #ff9800;
+        }
+        
+        .comparison {
+            margin-top: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>How to Link CSS to HTML</h1>
+        
+        <div class="method">
+            <h2>1. External CSS (Recommended)</h2>
+            <p>Link to an external .css file using the &lt;link&gt; tag in the &lt;head&gt; section.</p>
+            <div class="code">
+                &lt;head&gt;<br>
+                &nbsp;&nbsp;&lt;link rel="stylesheet" href="styles.css"&gt;<br>
+                &lt;/head&gt;
+            </div>
+            <div class="notes">
+                <h3>Notes:</h3>
+                <p>• Most efficient method for multiple pages</p>
+                <p>• CSS is cached by the browser for faster loading</p>
+                <p>• Keep all styles in separate .css files</p>
+            </div>
+        </div>
+        
+        <div class="method">
+            <h2>2. Internal CSS</h2>
+            <p>Place CSS code inside &lt;style&gt; tags in the &lt;head&gt; section of your HTML.</p>
+            <div class="code">
+                &lt;head&gt;<br>
+                &nbsp;&nbsp;&lt;style&gt;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;body {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background-color: #f0f0f0;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                &nbsp;&nbsp;&lt;/style&gt;<br>
+                &lt;/head&gt;
+            </div>
+            <div class="notes">
+                <h3>Notes:</h3>
+                <p>• Useful for single-page styles</p>
+                <p>• Good for styles specific to one page</p>
+                <p>• Avoid for multi-page websites</p>
+            </div>
+        </div>
+        
+        <div class="method">
+            <h2>3. Inline CSS</h2>
+            <p>Apply styles directly to HTML elements using the style attribute.</p>
+            <div class="code">
+                &lt;h1 style="color: blue; font-size: 24px;"&gt;Heading&lt;/h1&gt;
+            </div>
+            <div class="notes">
+                <h3>Notes:</h3>
+                <p>• Highest specificity - overrides other styles</p>
+                <p>• Use sparingly for quick fixes</p>
+                <p>• Not recommended for maintainable code</p>
+            </div>
+        </div>
+        
+        <div class="comparison">
+            <h2>Comparison of Methods</h2>
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>Use Case</th>
+                    <th>Maintainability</th>
+                    <th>Performance</th>
+                </tr>
+                <tr>
+                    <td>External CSS</td>
+                    <td>Multi-page websites</td>
+                    <td>Excellent</td>
+                    <td>Best (cached)</td>
+                </tr>
+                <tr>
+                    <td>Internal CSS</td>
+                    <td>Single-page styles</td>
+                    <td>Good</td>
+                    <td>Good</td>
+                </tr>
+                <tr>
+                    <td>Inline CSS</td>
+                    <td>Quick fixes</td>
+                    <td>Poor</td>
+                    <td>Varies</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="footer">
+            <p>Created for educational purposes. Use External CSS whenever possible for better maintainability.</p>
+        </div>
+    </div>
+</body>
+</html>
